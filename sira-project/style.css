@@ -1,0 +1,268 @@
+/* Color Palette Variables for Sira */
+:root {
+  /* Soft cool gray background (easy on the eyes for long writing sessions) */
+  --bg-page: #EEF2F6;
+  /* Crisp white cards so they pop nicely against the gray background */
+  --bg-card: #FFFFFF;
+  --border-light: #CBD5E1;
+
+  /* Primary Accent Colors (Clear & comfortable blue for buttons/links) */
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-soft: #DBEAFE;
+
+  /* Text Colors (High contrast without harsh pure black) */
+  --text-main: #0F172A;
+  --text-muted: #475569;
+
+  /* Review & Score Card Colors */
+  --score-weak: #EF4444;
+  --score-weak-bg: #FEE2E2;
+  --score-fair: #F59E0B;
+  --score-fair-bg: #FEF3C7;
+  --score-strong: #10B981;
+  --score-strong-bg: #D1FAE5;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Modern web font stack with Inter and clean system fallbacks */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px 0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-links a {
+  margin-left: 18px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 0 60px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: var(--text-main);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+/* Primary Button (Clear, prominent, and soft shadow) */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  padding: 14px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+/* Sections & Pop-out White Cards */
+.section {
+  padding: 45px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  color: var(--text-main);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+/* Example Cards (Weak vs Strong) */
+.status-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.tag-weak {
+  background-color: var(--score-weak-bg);
+  color: var(--score-weak);
+}
+
+.tag-strong {
+  background-color: var(--score-strong-bg);
+  color: var(--score-strong);
+}
+
+/* Demo Placeholder (Space for Person 2) */
+.demo-placeholder {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 50px 24px;
+  border: 2px dashed var(--border-light);
+  box-shadow: none;
+}
+
+/* SDG 8 Card */
+.sdg-card {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Team Cards */
+.team-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--score-strong);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.team-role {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.team-bio {
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* Team Photo: Display the full image without cropping */
+.team-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* LinkedIn Link Styling */
+.team-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--score-strong);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.team-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-card);
+  margin-top: 40px;
+}
