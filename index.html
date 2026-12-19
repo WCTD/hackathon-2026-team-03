@@ -1,14 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-        content="width=device-width, initial-scale=1">
-<title>WCTD Hackathon 2026</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sira — Home</title>
+  <link rel="icon" type="image/jpeg" href="images/sira-logo.jpeg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>WCTD Hackathon 2026</h1>
-<p>Our Azure hosting environment is working!</p>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo interactive-item">
+        <img src="images/sira-logo.jpeg" alt="Sira logo" class="logo-img">
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="active interactive-item">Home</a>
+        <a href="guide.html" class="interactive-item">Guide</a>
+        <a href="lab.html" class="interactive-item">Lab</a>
+        <a href="team.html" class="interactive-item">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div style="text-align: center;">
+        <span class="hero-pill interactive-item">SDG 8, Decent Work and Economic Growth</span>
+      </div>
+      <h1>Build a CV that actually <span class="accent-text">sounds like you</span></h1>
+      <p>
+        Sira guides you like a coach helping you write a stronger CV in your own voice,
+        with clear structure and helpful feedback.
+      </p>
+      <div class="hero-actions">
+        <a href="lab.html" class="btn-primary interactive-item">Start in the Lab</a>
+        <a href="guide.html" class="btn-outline interactive-item">Explore the Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="section">
+    <div class="container">
+      <h2 class="section-title centered">The Problem</h2>
+      <div class="grid-3">
+        <div class="card interactive-item">
+          <span class="card-tag">01</span>
+          <h3>Blank-Page Stress</h3>
+          <p>Many students struggle to know how to turn volunteering, school projects, or daily activities into clear CV points.</p>
+        </div>
+        <div class="card interactive-item">
+          <span class="card-tag">02</span>
+          <h3>Losing Your Own Voice</h3>
+          <p>When AI writes a CV from scratch, it often replaces the student's real voice with generic or overly stiff phrasing.</p>
+        </div>
+        <div class="card interactive-item">
+          <span class="card-tag">03</span>
+          <h3>No Clear Feedback</h3>
+          <p>Without practical guidance, students rarely know what details are missing or how to show their real impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-sira" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title centered">Why Sira?</h2>
+      <div class="grid-2">
+        <div class="card interactive-item">
+          <span class="step-badge">What We Spotted</span>
+          <h3>The Gap Between Real Effort &amp; CV Writing</h3>
+          <p>
+            Students already do meaningful things school projects, clubs, volunteering, and daily responsibilities yet get stuck
+            staring at a blank page or handing everything over to generic AI.
+          </p>
+        </div>
+        <div class="card interactive-item">
+          <span class="step-badge">How We Turned It Into Sira</span>
+          <h3>Coaching First, Not Auto Generating</h3>
+          <p>
+            Sira keeps the student in charge of their own story: it explains what makes a point strong, lets you write in your own words,
+            and gives constructive feedback so you build skills as you write.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-sira-coaches" class="section">
+    <div class="container">
+      <h2 class="section-title centered">How Sira Coaches Students</h2>
+      <div class="grid-3">
+        <div class="card interactive-item">
+          <span class="step-badge">Step 1</span>
+          <h3>Learn the Structure</h3>
+          <p>Use the Guide to spot your real experiences, choose strong action verbs, and explore examples for every category.</p>
+        </div>
+        <div class="card interactive-item">
+          <span class="step-badge">Step 2</span>
+          <h3>Write in Your Voice</h3>
+          <p>Fill in the Lab builder with your own experiences and watch your CV preview update cleanly.</p>
+        </div>
+        <div class="card interactive-item">
+          <span class="step-badge">Step 3</span>
+          <h3>Get Helpful Feedback</h3>
+          <p>Review suggestions from Jarvis to sharpen clarity, completeness, and wording without losing who you are.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sdg8" class="section section-alt">
+    <div class="container">
+      <span class="sdg-pill">UN SDG 8</span>
+      <h2 class="section-title">Decent Work and Economic Growth</h2>
+      <p class="section-intro">
+        By helping students present their authentic skills and experiences clearly, Sira supports fairer access to scholarships,
+        internships, and early career opportunities.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Sira Project — Built for the WCTD Hackathon.</p>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="lab.html">Lab</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a href="lab.html" class="floating-ask interactive-item">+ Ask Jarvis</a>
+
+  <script>
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+    document.querySelectorAll('.interactive-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        el.classList.remove('clicked-anim');
+        void el.offsetWidth;
+        el.classList.add('clicked-anim');
+      });
+    });
+  </script>
 </body>
 </html>

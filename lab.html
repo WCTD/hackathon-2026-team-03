@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sira — Lab</title>
+  <link rel="icon" type="image/jpeg" href="images/sira-logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo interactive-item">
+        <img src="images/sira-logo.jpeg" alt="Sira logo" class="logo-img">
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="interactive-item">Home</a>
+        <a href="guide.html" class="interactive-item">Guide</a>
+        <a href="lab.html" class="active interactive-item">Lab</a>
+        <a href="team.html" class="interactive-item">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div style="text-align: center;">
+        <span class="hero-pill">Lab</span>
+      </div>
+      <h1>Build your CV &amp; <span class="accent-text">review it with Jarvis</span></h1>
+      <p>Fill in your details on the left, watch your live CV preview update on the right, and get clear feedback from Jarvis</p>
+      <div class="progress-wrapper card">
+        <div class="progress-header">
+          <span>CV Progress</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container lab-layout">
+      <section class="lab-form-column">
+        <form id="cvBuilderForm" novalidate>
+          <div id="formNotification" class="notification-banner" hidden></div>
+
+          <div class="card form-section">
+            <h2>1. Contact Information</h2>
+            <div class="form-grid-2">
+              <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" placeholder="e.g., Khadijah Ali"></div>
+              <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="e.g., khadijah.ali@email.com"></div>
+              <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+966 5X XXX XXXX"></div>
+              <div class="form-group"><label for="city">City</label><input type="text" id="city" placeholder="e.g., Jeddah"></div>
+              <div class="form-group"><label for="state">State / Province (optional)</label><input type="text" id="state" placeholder="Optional"></div>
+              <div class="form-group"><label for="country">Country</label><input type="text" id="country" placeholder="e.g., Saudi Arabia"></div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <h2>2. Education &amp; Examinations</h2>
+            <div class="form-grid-2">
+              <div class="form-group full-width"><label for="schoolName">High School Name</label><input type="text" id="schoolName" placeholder="e.g., Al-Noor Secondary School"></div>
+              <div class="form-group"><label for="schoolLocation">City, Country</label><input type="text" id="schoolLocation" placeholder="e.g., Jeddah, Saudi Arabia"></div>
+              <div class="form-group"><label for="schoolDates">Dates (Start – Graduation)</label><input type="text" id="schoolDates" placeholder="e.g., 2022–2026"></div>
+              <div class="form-group"><label for="gpa">GPA</label><input type="text" id="gpa" placeholder="e.g., 3.9 Weighted / 97%"></div>
+              <div class="form-group"><label for="coursework">Relevant Coursework (optional)</label><input type="text" id="coursework" placeholder="e.g., Digital Technology, Biology"></div>
+            </div>
+            <div class="dynamic-subsection">
+              <div class="subsection-header">
+                <h3>Examinations</h3>
+                <button type="button" class="btn-outline btn-sm interactive-item" id="addExamBtn">+ Add Exam</button>
+              </div>
+              <div id="examsContainer">
+                <div class="dynamic-item exam-item">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label>Exam Type</label>
+                      <select class="exam-type">
+                        <option value="SAT">SAT</option><option value="ACT">ACT</option><option value="IELTS">IELTS</option>
+                        <option value="TOEFL">TOEFL</option><option value="AP">AP</option><option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-group"><label>Score</label><input type="text" class="exam-score" placeholder="e.g., 1450 or 8.0"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <div class="subsection-header">
+              <h2>3. Extracurricular Activities</h2>
+              <button type="button" class="btn-outline btn-sm interactive-item" id="addActivityBtn">+ Add Activity</button>
+            </div>
+            <div id="activitiesContainer">
+              <div class="dynamic-item activity-item">
+                <div class="form-grid-2">
+                  <div class="form-group"><label>Role / Position</label><input type="text" class="activity-role" placeholder="e.g., Founder &amp; President"></div>
+                  <div class="form-group"><label>Organization / Club</label><input type="text" class="activity-org" placeholder="e.g., Current Events Club"></div>
+                  <div class="form-group"><label>Dates</label><input type="text" class="activity-dates" placeholder="e.g., Fall 2024 – Present"></div>
+                  <div class="form-group"><label>Hours</label><input type="text" class="activity-hours" placeholder="e.g., 3 hrs/week"></div>
+                  <div class="form-group full-width"><label>Description</label><textarea class="activity-desc" rows="3" placeholder="Use strong action verbs and real numbers..."></textarea></div>
+                </div>
+                <button type="button" class="btn-remove interactive-item" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <div class="subsection-header">
+              <h2>4. Honors &amp; Awards</h2>
+              <button type="button" class="btn-outline btn-sm interactive-item" id="addHonorBtn">+ Add Honor</button>
+            </div>
+            <div id="honorsContainer">
+              <div class="dynamic-item honor-item">
+                <div class="form-grid-2">
+                  <div class="form-group"><label>Award Title</label><input type="text" class="honor-title" placeholder="e.g., Certificate of Merit"></div>
+                  <div class="form-group"><label>Organization</label><input type="text" class="honor-org" placeholder="e.g., University of Georgia"></div>
+                  <div class="form-group"><label>Date / Year</label><input type="text" class="honor-date" placeholder="e.g., 2026"></div>
+                  <div class="form-group"><label>Brief Context</label><input type="text" class="honor-context" placeholder="e.g., Top 5 of 105 students"></div>
+                </div>
+                <button type="button" class="btn-remove interactive-item" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <h2>5. Skills &amp; Languages</h2>
+            <div class="form-group"><label for="languages">Languages</label><input type="text" id="languages" placeholder="e.g., Arabic (fluent), English (fluent)"></div>
+            <div class="form-group"><label for="additionalSkills">Additional Skills</label><textarea id="additionalSkills" rows="3" placeholder="e.g., Google Workspace, Canva, Public Speaking..."></textarea></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-primary interactive-item" id="reviewWithJarvisBtn">✦ Review</button>
+            <button type="button" class="btn-outline interactive-item" id="printCvBtn">Print / Save as PDF</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="lab-preview-column">
+        <div class="card cv-preview-card">
+          <div class="preview-header-bar">
+            <span class="step-badge">Live CV Preview</span>
+            <a href="docs/cv.pdf" target="_blank" class="preview-sample-link">View Sample PDF</a>
+          </div>
+          <div class="cv-sheet" id="liveCvPreview">
+            <div class="cv-sheet-header">
+              <h2 id="previewName">Your Name</h2>
+              <p id="previewContact">email@example.com · City, Country · +966 5X XXX XXXX</p>
+            </div>
+            <div class="cv-sheet-section">
+              <h3>Education</h3>
+              <p><strong id="previewSchool">High School Name</strong>, <span id="previewSchoolLocation">City, Country</span> (<span id="previewSchoolDates">2022–2026</span>)</p>
+              <p id="previewGpa">GPA: —</p>
+              <p id="previewExams">Exams: —</p>
+              <p id="previewCoursework">Relevant Coursework: —</p>
+            </div>
+            <div class="cv-sheet-section">
+              <h3>Extracurricular Activities</h3>
+              <div id="previewActivities"><p class="preview-placeholder">Your added activities will appear here automatically.</p></div>
+            </div>
+            <div class="cv-sheet-section">
+              <h3>Honors &amp; Awards</h3>
+              <div id="previewHonors"><p class="preview-placeholder">Your added honors and awards will appear here automatically.</p></div>
+            </div>
+            <div class="cv-sheet-section">
+              <h3>Skills &amp; Languages</h3>
+              <p id="previewLanguages"><strong>Languages:</strong> —</p>
+              <p id="previewSkills"><strong>Skills:</strong> —</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card jarvis-panel" id="jarvisPanel">
+          <div class="jarvis-header">
+            <span class="hero-pill">✦ Jarvis AI Reviewer</span>
+            <span class="jarvis-status" id="jarvisStatus">Ready</span>
+          </div>
+          <div id="jarvisIdleState"><p>Click Review with when you're ready scoring and feedback.</p></div>
+          <div id="jarvisLoadingState" class="state-box is-loading" hidden><p>Jarvis is reviewing your CV...</p></div>
+          <div id="jarvisErrorState" class="state-box is-error" hidden><p id="jarvisErrorMessage">Something went wrong. Please try again.</p></div>
+          <div id="jarvisResultsState" class="state-box is-success" hidden>
+            <div class="score-grid">
+              <div class="score-card"><span>Clarity</span><strong id="scoreClarity">—</strong></div>
+              <div class="score-card"><span>Relevance</span><strong id="scoreRelevance">—</strong></div>
+              <div class="score-card"><span>Language</span><strong id="scoreLanguage">—</strong></div>
+              <div class="score-card"><span>Structure</span><strong id="scoreStructure">—</strong></div>
+              <div class="score-card"><span>Completeness</span><strong id="scoreCompleteness">—</strong></div>
+            </div>
+            <div class="feedback-list" id="jarvisFeedbackList"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Sira Project — Built for the WCTD Hackathon.</p>
+      <nav class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="lab.html">Lab</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+    document.querySelectorAll('.interactive-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        el.classList.remove('clicked-anim');
+        void el.offsetWidth;
+        el.classList.add('clicked-anim');
+      });
+    });
+    document.getElementById('printCvBtn')?.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

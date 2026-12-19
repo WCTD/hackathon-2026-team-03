@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sira — Team</title>
+  <link rel="icon" type="image/jpeg" href="images/sira-logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo interactive-item">
+        <img src="images/sira-logo.jpeg" alt="Sira logo" class="logo-img">
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="interactive-item">Home</a>
+        <a href="guide.html" class="interactive-item">Guide</a>
+        <a href="lab.html" class="interactive-item">Lab</a>
+        <a href="team.html" class="active interactive-item">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div style="text-align: center;">
+        <span class="hero-pill">Team</span>
+      </div>
+      <h1>Meet the <span class="accent-text">Founders</span></h1>
+      <p>Two students who build Sira to help students turn their efforts and activities into a clear, authentic CV and show the impact they made in their communities.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2 team-grid">
+
+        <article class="card team-card interactive-item">
+          <div class="team-photo-wrapper">
+            <img src="images/Firyal.jpg" alt="Ferial Rasem" class="team-photo">
+          </div>
+          <h2>Ferial Rasem</h2>
+          <div class="team-role">Co-Founder, Frontend and Design</div>
+          <p>
+            Ferial Rasem is a Grade 12 Advanced student with a passion for science, engineering, technology, and space exploration. She leads the Science Cloud Club at her school, promoting scientific curiosity and innovation among students. She is the creator of Pride of the UAE, a project that celebrates national identity and encourages love and pride for the UAE. Through her participation in youth initiatives, volunteering, and scientific communities, she continues to develop her leadership and creative problem-solving skills. She aspires to explore the fields of space science and engineering and contribute to future innovations.
+          </p>
+          <a href="https://www.linkedin.com/in/ferial-alfaysal-4544073b5?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn-outline team-link interactive-item">
+            LinkedIn →
+          </a>
+        </article>
+
+        <article class="card team-card interactive-item">
+          <div class="team-photo-wrapper">
+            <img src="images/khadija.png.jpeg" alt="Khadijah Ali Uzair Tijjani" class="team-photo">
+          </div>
+          <h2>Khadijah Ali Uzair Tijjani</h2>
+          <div class="team-role">Co-Founder, JavaScript and AI</div>
+          <p>
+            Khadijah Ali Uzair Tijjani is the Founder and President of the Dreamer Hub Initiative, a youth-led initiative that helps students find extracurricular activities and navigate the college application process. She is also a journalist on the Details Team at Hattan Academy, where she interviews individuals who have made an impact in society, and works as a writer at Barq Team, crafting articles. Alongside her leadership and organizing roles as an organizer with Scripted (a youth-led initiative) and the Future Rise youth development program, she is passionate about content creation, graphic design, and cinematography.
+          </p>
+          <a href="https://www.linkedin.com/in/khadija-tijjani-737866380" target="_blank" rel="noopener noreferrer" class="btn-outline team-link interactive-item">
+            LinkedIn →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card interactive-item">
+          <span class="step-badge">Our Vision</span>
+          <h2>A Fairer Start for Every Student</h2>
+          <p>
+            We envision a world where students don't need fancy titles or generic AI text to stand out just clear guidance to communicate the effort, curiosity, and impact they already bring to their communities.
+          </p>
+        </div>
+        <div class="card interactive-item">
+          <span class="step-badge">Why We Created Sira</span>
+          <h2>Coaching Over Auto Generating</h2>
+          <p>
+            We noticed how stressful blank pages can be and how easily AI tools erase a student's real voice. Sira was built to bridge that gap by teaching the structure first, then offering thoughtful, honest feedback.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container closing-cta">
+      <h2>Ready to build your CV?</h2>
+      <p>Start with the playbook or jump straight into the Lab with Jarvis.</p>
+      <div class="hero-actions">
+        <a href="lab.html" class="btn-primary interactive-item">Go to Lab →</a>
+        <a href="guide.html" class="btn-outline interactive-item">Read the Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 Sira Project — Built for the WCTD Hackathon.</p>
+      <nav class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="lab.html">Lab</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a href="lab.html" class="floating-ask interactive-item">+ Ask Jarvis</a>
+
+  <script>
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+    document.querySelectorAll('.interactive-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        el.classList.remove('clicked-anim');
+        void el.offsetWidth;
+        el.classList.add('clicked-anim');
+      });
+    });
+  </script>
+</body>
+</html>
+
