@@ -806,8 +806,10 @@ textarea {
 
 .preview-header-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
@@ -852,9 +854,24 @@ textarea {
 /* Review Panel */
 .jarvis-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 10px;
+}
+
+.jarvis-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.jarvis-panel[hidden],
+.jarvis-chat-panel[hidden] {
+  display: none !important;
 }
 
 .jarvis-status {
@@ -996,6 +1013,11 @@ textarea {
 
 .jarvis-chat-panel {
   margin-top: 16px;
+}
+
+.jarvis-panel,
+.jarvis-chat-panel {
+  scroll-margin-top: 20px;
 }
 
 .jarvis-chat-panel > p {

@@ -11,6 +11,9 @@ const REVIEW_CATEGORIES = [
 const form = document.getElementById('cvBuilderForm');
 const reviewButton = document.getElementById('reviewWithJarvisBtn');
 const jarvisStatus = document.getElementById('jarvisStatus');
+const jarvisPanel = document.getElementById('jarvisPanel');
+const chatPanel = document.getElementById('jarvisChatPanel');
+const openChatButton = document.getElementById('openJarvisChatBtn');
 const conversationHistory = [];
 
 function getValue(id) {
@@ -392,6 +395,10 @@ function renderReview(report) {
 }
 
 async function reviewCv() {
+  if (jarvisPanel.hidden) {
+    jarvisPanel.hidden = false;
+    jarvisPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   reviewButton.disabled = true;
   jarvisStatus.textContent = 'Reviewing';
   showReviewState('jarvisLoadingState');
@@ -486,6 +493,28 @@ function resetConversation() {
   document.getElementById('chatStatus').textContent = 'New conversation';
 }
 
+function showChatPanel({ focus = true, scroll = true } = {}) {
+  chatPanel.hidden = false;
+  openChatButton.setAttribute('aria-expanded', 'true');
+  if (scroll) {
+    requestAnimationFrame(() => chatPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+  if (focus) {
+    document.getElementById('jarvisChatInput').focus({ preventScroll: true });
+  }
+}
+
+function hideChatPanel() {
+  chatPanel.hidden = true;
+  openChatButton.setAttribute('aria-expanded', 'false');
+  openChatButton.focus();
+}
+
+function hideReviewPanel() {
+  jarvisPanel.hidden = true;
+  reviewButton.focus();
+}
+
 document.getElementById('addExamBtn').addEventListener('click', () => addDynamicItem('examsContainer'));
 document.getElementById('addActivityBtn').addEventListener('click', () => addDynamicItem('activitiesContainer'));
 document.getElementById('addHonorBtn').addEventListener('click', () => addDynamicItem('honorsContainer'));
@@ -512,6 +541,9 @@ function handleFormChange() {
 form.addEventListener('input', handleFormChange);
 form.addEventListener('change', handleFormChange);
 reviewButton.addEventListener('click', reviewCv);
+openChatButton.addEventListener('click', () => showChatPanel());
+document.getElementById('closeJarvisChatBtn').addEventListener('click', hideChatPanel);
+document.getElementById('closeJarvisPanelBtn').addEventListener('click', hideReviewPanel);
 document.getElementById('jarvisChatForm').addEventListener('submit', sendChatMessage);
 document.getElementById('clearChatBtn').addEventListener('click', resetConversation);
 
@@ -521,5 +553,9 @@ document.getElementById('jarvisChatInput').addEventListener('keydown', (event) =
     document.getElementById('jarvisChatForm').requestSubmit();
   }
 });
+
+if (window.location.hash === '#jarvisChatPanel') {
+  showChatPanel({ focus: false });
+}
 
 updatePreview();

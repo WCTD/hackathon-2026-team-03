@@ -139,7 +139,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="button" class="btn-primary interactive-item" id="reviewWithJarvisBtn">✦ Review</button>
+            <button type="button" class="btn-primary interactive-item" id="reviewWithJarvisBtn" aria-controls="jarvisPanel">✦ Review My CV</button>
             <button type="button" class="btn-outline interactive-item" id="printCvBtn">Print / Save as PDF</button>
           </div>
         </form>
@@ -150,6 +150,7 @@
           <div class="preview-header-bar">
             <span class="step-badge">Live CV Preview</span>
             <a href="cv.pdf" target="_blank" class="preview-sample-link">View Sample PDF</a>
+            <button type="button" class="btn-outline btn-sm interactive-item" id="openJarvisChatBtn" aria-controls="jarvisChatPanel" aria-expanded="false">Ask Jarvis</button>
           </div>
           <div class="cv-sheet" id="liveCvPreview">
             <div class="cv-sheet-header" id="previewHeader">
@@ -179,10 +180,13 @@
           </div>
         </div>
 
-        <div class="card jarvis-panel" id="jarvisPanel">
+        <div class="card jarvis-panel" id="jarvisPanel" hidden>
           <div class="jarvis-header">
             <span class="hero-pill">✦ Jarvis AI Reviewer</span>
-            <span class="jarvis-status" id="jarvisStatus">Ready</span>
+            <div class="jarvis-panel-actions">
+              <span class="jarvis-status" id="jarvisStatus">Ready</span>
+              <button type="button" class="btn-outline btn-sm interactive-item" id="closeJarvisPanelBtn">Close</button>
+            </div>
           </div>
           <div id="jarvisIdleState"><p>When your CV is ready, select Review for a score and practical feedback.</p></div>
           <div id="jarvisLoadingState" class="state-box is-loading" role="status" hidden><p>Jarvis is reviewing your CV...</p></div>
@@ -217,10 +221,13 @@
           </div>
         </div>
 
-        <div class="card jarvis-chat-panel" id="jarvisChatPanel">
+        <div class="card jarvis-chat-panel" id="jarvisChatPanel" hidden>
           <div class="jarvis-header">
             <span class="hero-pill">✦ Ask Jarvis</span>
-            <button type="button" class="btn-outline btn-sm" id="clearChatBtn">New conversation</button>
+            <div class="jarvis-panel-actions">
+              <button type="button" class="btn-outline btn-sm interactive-item" id="clearChatBtn">New conversation</button>
+              <button type="button" class="btn-outline btn-sm interactive-item" id="closeJarvisChatBtn">Close</button>
+            </div>
           </div>
           <p>Ask a CV or student-opportunity question. This chat is separate from your scored CV review.</p>
           <div id="jarvisChatLog" class="jarvis-chat-log" role="log" aria-live="polite" aria-relevant="additions">
