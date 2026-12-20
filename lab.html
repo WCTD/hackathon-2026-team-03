@@ -83,7 +83,8 @@
                       <label>Exam Type</label>
                       <select class="exam-type">
                         <option value="SAT">SAT</option><option value="ACT">ACT</option><option value="IELTS">IELTS</option>
-                        <option value="TOEFL">TOEFL</option><option value="AP">AP</option><option value="Other">Other</option>
+                        <option value="TOEFL">TOEFL</option><option value="AP">AP</option><option value="Qudurat">Qudurat</option>
+                        <option value="Tahsili">Tahsili</option><option value="Other">Other</option>
                       </select>
                     </div>
                     <div class="form-group"><label>Score</label><input type="text" class="exam-score" placeholder="e.g., 1450 or 8.0"></div>
@@ -103,6 +104,7 @@
                 <div class="form-grid-2">
                   <div class="form-group"><label>Role / Position</label><input type="text" class="activity-role" placeholder="e.g., Founder &amp; President"></div>
                   <div class="form-group"><label>Organization / Club</label><input type="text" class="activity-org" placeholder="e.g., Current Events Club"></div>
+                  <div class="form-group"><label>Location</label><input type="text" class="activity-location" placeholder="e.g., Dubai, UAE"></div>
                   <div class="form-group"><label>Dates</label><input type="text" class="activity-dates" placeholder="e.g., Fall 2024 – Present"></div>
                   <div class="form-group"><label>Hours</label><input type="text" class="activity-hours" placeholder="e.g., 3 hrs/week"></div>
                   <div class="form-group full-width"><label>Description</label><textarea class="activity-desc" rows="3" placeholder="Use strong action verbs and real numbers..."></textarea></div>
@@ -150,26 +152,26 @@
             <a href="cv.pdf" target="_blank" class="preview-sample-link">View Sample PDF</a>
           </div>
           <div class="cv-sheet" id="liveCvPreview">
-            <div class="cv-sheet-header">
+            <div class="cv-sheet-header" id="previewHeader">
               <h2 id="previewName">Your Name</h2>
               <p id="previewContact">email@example.com · City, Country · +971 5X XXX XXXX</p>
             </div>
-            <div class="cv-sheet-section">
+            <div class="cv-sheet-section" id="previewEducationSection">
               <h3>Education</h3>
-              <p><strong id="previewSchool">High School Name</strong>, <span id="previewSchoolLocation">City, Country</span> (<span id="previewSchoolDates">2022–2026</span>)</p>
+              <p id="previewEducationDetails">High School Name</p>
               <p id="previewGpa">GPA: —</p>
               <p id="previewExams">Exams: —</p>
               <p id="previewCoursework">Relevant Coursework: —</p>
             </div>
-            <div class="cv-sheet-section">
+            <div class="cv-sheet-section" id="previewActivitiesSection">
               <h3>Extracurricular Activities</h3>
               <div id="previewActivities"><p class="preview-placeholder">Your added activities will appear here automatically.</p></div>
             </div>
-            <div class="cv-sheet-section">
+            <div class="cv-sheet-section" id="previewHonorsSection">
               <h3>Honors &amp; Awards</h3>
               <div id="previewHonors"><p class="preview-placeholder">Your added honors and awards will appear here automatically.</p></div>
             </div>
-            <div class="cv-sheet-section">
+            <div class="cv-sheet-section" id="previewSkillsSection">
               <h3>Skills &amp; Languages</h3>
               <p id="previewLanguages"><strong>Languages:</strong> —</p>
               <p id="previewSkills"><strong>Skills:</strong> —</p>
@@ -182,19 +184,56 @@
             <span class="hero-pill">✦ Jarvis AI Reviewer</span>
             <span class="jarvis-status" id="jarvisStatus">Ready</span>
           </div>
-          <div id="jarvisIdleState"><p>Click Review with when you're ready scoring and feedback.</p></div>
-          <div id="jarvisLoadingState" class="state-box is-loading" hidden><p>Jarvis is reviewing your CV...</p></div>
-          <div id="jarvisErrorState" class="state-box is-error" hidden><p id="jarvisErrorMessage">Something went wrong. Please try again.</p></div>
+          <div id="jarvisIdleState"><p>When your CV is ready, select Review for a score and practical feedback.</p></div>
+          <div id="jarvisLoadingState" class="state-box is-loading" role="status" hidden><p>Jarvis is reviewing your CV...</p></div>
+          <div id="jarvisErrorState" class="state-box is-error" role="alert" hidden><p id="jarvisErrorMessage">Something went wrong. Please try again.</p></div>
           <div id="jarvisResultsState" class="state-box is-success" hidden>
-            <div class="score-grid">
-              <div class="score-card"><span>Clarity</span><strong id="scoreClarity">—</strong></div>
-              <div class="score-card"><span>Relevance</span><strong id="scoreRelevance">—</strong></div>
-              <div class="score-card"><span>Language</span><strong id="scoreLanguage">—</strong></div>
-              <div class="score-card"><span>Structure</span><strong id="scoreStructure">—</strong></div>
-              <div class="score-card"><span>Completeness</span><strong id="scoreCompleteness">—</strong></div>
+            <div class="overall-score">
+              <span>Overall CV score</span>
+              <strong id="overallScore">—/100</strong>
+              <span id="overallRating" class="rating-badge">—</span>
             </div>
-            <div class="feedback-list" id="jarvisFeedbackList"></div>
+            <div class="score-grid">
+              <div class="score-card"><span>Contact Information</span><strong id="scoreContact">—</strong></div>
+              <div class="score-card"><span>Education</span><strong id="scoreEducation">—</strong></div>
+              <div class="score-card"><span>Experiences &amp; Leadership</span><strong id="scoreExperience">—</strong></div>
+              <div class="score-card"><span>Awards &amp; Honors</span><strong id="scoreAwards">—</strong></div>
+              <div class="score-card"><span>Skills &amp; Languages</span><strong id="scoreSkills">—</strong></div>
+              <div class="score-card"><span>Grammar &amp; Formatting</span><strong id="scoreGrammar">—</strong></div>
+            </div>
+            <div class="review-feedback">
+              <h3>What’s working</h3>
+              <ul id="reviewStrengths"></ul>
+              <h3>What to improve</h3>
+              <ul id="reviewImprovements"></ul>
+              <h3>Specific wording suggestions</h3>
+              <div id="reviewVerbSwaps"></div>
+              <h3>Missing details and honest impact</h3>
+              <ul id="reviewMissingInfo"></ul>
+              <h3>Strengths you’re showing</h3>
+              <ul id="reviewValues"></ul>
+              <p id="reviewClosing" class="review-closing"></p>
+            </div>
           </div>
+        </div>
+
+        <div class="card jarvis-chat-panel" id="jarvisChatPanel">
+          <div class="jarvis-header">
+            <span class="hero-pill">✦ Ask Jarvis</span>
+            <button type="button" class="btn-outline btn-sm" id="clearChatBtn">New conversation</button>
+          </div>
+          <p>Ask a CV or student-opportunity question. This chat is separate from your scored CV review.</p>
+          <div id="jarvisChatLog" class="jarvis-chat-log" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="chat-message assistant-message">Hi! I’m Jarvis. Ask me about your CV, activities, scholarships, or next steps.</p>
+          </div>
+          <form id="jarvisChatForm">
+            <label for="jarvisChatInput">Your question</label>
+            <textarea id="jarvisChatInput" rows="3" maxlength="4000" placeholder="For example: How can I describe my volunteering experience?"></textarea>
+            <div class="chat-actions">
+              <span id="chatStatus" class="jarvis-status" aria-live="polite"></span>
+              <button type="submit" class="btn-primary interactive-item" id="sendChatBtn">Send to Jarvis</button>
+            </div>
+          </form>
         </div>
       </aside>
     </div>
@@ -229,5 +268,6 @@
     });
     document.getElementById('printCvBtn')?.addEventListener('click', () => window.print());
   </script>
+  <script src="lab.js" defer></script>
 </body>
 </html>

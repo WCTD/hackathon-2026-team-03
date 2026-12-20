@@ -40,8 +40,11 @@ After your first publish, open `/ai-demo.html` on your website and ask it someth
 |---|---|
 | `ai-demo.html` | A page that sends a question to your API. Copy from it for your own pages |
 | `api/chat/index.js` | Your API. It adds your team's AI key and calls the WCTD AI service |
+| `lab.js` | Updates the CV builder, sends CV reviews and student questions to `/api/chat`, and safely displays Jarvis's replies |
+| `lab.html` | The CV builder, scored review, and separate Jarvis conversation interface |
 
 To make it your own, start by changing `INSTRUCTIONS` in `api/chat/index.js`, which tells the AI how to behave.
+The Lab sends `{ "message": "..." }` to the same `/api/chat` endpoint used by the demo and reads the `{ "reply": "..." }` response. The endpoint accepts messages up to 12,000 characters; Jarvis CV reviews return a structured report inside `reply`, while regular questions receive a conversational answer.
 
 **Your team's AI key** is already in your website's settings, and only your API code can read it, as `process.env.WCTD_AI_KEY`. Don't send it to the browser, print it, or save it in this repository. Your personal `wctd_` VS Code key doesn't belong in your website either.
 
